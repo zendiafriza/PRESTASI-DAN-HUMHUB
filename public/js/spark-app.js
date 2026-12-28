@@ -213,6 +213,7 @@
     el.className = `toast ${type}`;
     el.innerHTML = `<span>${type === "success" ? "✓" : type === "warning" ? "!" : type === "error" ? "✕" : "•"}</span><span>${esc(msg)}</span>`;
     stack.appendChild(el);
+    if (window.APP_I18N?.speak) window.APP_I18N.speak(msg);
     setTimeout(() => {
       el.style.opacity = "0";
       el.style.transform = "translateX(12px)";
@@ -1453,11 +1454,12 @@
     return `
       <div class="page-head">
         <div>
-          <h1>Admin Konten, Laporan Peserta &amp; Audit — PRESTASI</h1>
-          <p>Area tata kelola administrator untuk memantau ketercapaian jalur mitra, mengelola katalog kursus, dan memeriksa log aktivitas.</p>
+          <h1>Admin Konten, CRUD Data &amp; Audit — PRESTASI</h1>
+          <p>Kelola seluruh data kursus, webinar, sumber daya, sesi Video &amp; Game, reward gamifikasi, serta akun pengguna di MySQL.</p>
         </div>
-        ${canManage ? `<button class="btn btn-prestasi" id="addCourseBtn">${icon("plus", 15)} Tambah Kursus Dummy</button>` : ""}
+        ${canManage ? `<button class="btn btn-prestasi" id="addCourseBtn">${icon("plus", 15)} Tambah Kursus</button>` : ""}
       </div>
+      ${canManage && window.ADMIN_CRUD ? window.ADMIN_CRUD.renderPrestasi(data) : ""}
       ${
         !canManage
           ? `<div class="notice notice-warning mb-16"><span>${icon("lock", 16)}</span><div>Anda masuk sebagai <strong>${esc(getRole().label)}</strong>. Penambahan/pengelolaan kursus hanya tersedia untuk peran <strong>Admin SCIDN</strong>.</div></div>`
@@ -2001,10 +2003,11 @@
     return `
       <div class="page-head">
         <div>
-          <h1>Tata Kelola &amp; Log Audit — HumHub</h1>
-          <p>Antrean verifikasi listing pasar digital, standar RBAC, serta pemantauan aktivitas koordinasi darurat.</p>
+          <h1>Tata Kelola, CRUD Data &amp; Log Audit — HumHub</h1>
+          <p>Kelola SitRep, permintaan mitra, alat standar, vendor, voucher promo, umpan balik komunitas, akun pengguna &amp; persetujuan.</p>
         </div>
       </div>
+      ${getRole().canManageHumhub && window.ADMIN_CRUD ? window.ADMIN_CRUD.renderHumhub(data) : ""}
       <div class="card mb-16">
         <div class="card-head"><h3>Antrean Persetujuan Pasar Digital</h3><span class="pill-badge pill-warning">${pending.length} Menunggu</span></div>
         ${
@@ -2863,6 +2866,6 @@
     }
   }
 
-  window.SPARK_CORE = { api, esc, toast, openModal, closeModal, render, refreshBootstrap, navigate, getRole, icon };
+  window.SPARK_CORE = { api, esc, toast, openModal, closeModal, render, refreshBootstrap, navigate, getRole, icon, getData: () => data };
   initRoute();
 })();

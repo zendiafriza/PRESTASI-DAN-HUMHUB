@@ -11,6 +11,8 @@
       default => 'Mode Peserta Belajar',
   };
   $isPrivileged = in_array($userRole, ['admin', 'prestasi_admin', 'humhub_admin', 'key_user'], true);
+  $curLocale = session('locale', request()->cookie('app_locale', Auth::user()->preferred_lang ?? 'id'));
+  if (! in_array($curLocale, ['id', 'en', 'ar', 'jv'], true)) { $curLocale = 'id'; }
   $siteTitle = $isPrestasi ? 'PRESTASI — Sistem Manajemen Pembelajaran' : 'HumHub — Humanitarian Hub';
   $siteShort = $isPrestasi ? 'PRESTASI' : 'HumHub';
   $siteSub = match ($userRole) {
@@ -23,7 +25,7 @@
   $themeColor = $isPrestasi ? '#0F5FA6' : '#0D7A66';
 @endphp
 <!DOCTYPE html>
-<html lang="id" data-theme="light" data-site="{{ $site }}" data-role="{{ $userRole }}">
+<html lang="{{ $curLocale }}" dir="{{ $curLocale === 'ar' ? 'rtl' : 'ltr' }}" data-theme="light" data-site="{{ $site }}" data-role="{{ $userRole }}">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -37,6 +39,7 @@
   <link rel="stylesheet" href="{{ asset('css/spark.css') }}" />
 </head>
 <body class="site-{{ $site }} role-{{ $userRole }}">
+  <a href="#mainContent" class="skip-link" data-i18n="skip_content">Lewati ke konten utama</a>
   <div class="accent-bar site-accent-{{ $site }} role-accent-{{ $userRole }}" aria-hidden="true"></div>
 
   <!-- Standalone Top Header -->
@@ -100,6 +103,18 @@
         </button>
       @endif
 
+      <select class="select lang-select-control" aria-label="Pilih Bahasa" title="Bahasa / Language" style="height:34px;font-size:12px;padding:0 6px;">
+        <option value="id" {{ $curLocale === 'id' ? 'selected' : '' }}>🇮🇩 ID</option>
+        <option value="en" {{ $curLocale === 'en' ? 'selected' : '' }}>🇬🇧 EN</option>
+        <option value="ar" {{ $curLocale === 'ar' ? 'selected' : '' }}>🇸🇦 AR</option>
+        <option value="jv" {{ $curLocale === 'jv' ? 'selected' : '' }}>🇮🇩 JV</option>
+      </select>
+
+      <button type="button" class="audio-toggle-btn" id="audioToggleBtn" aria-pressed="false" title="Mode Audio / Pembaca Layar (Kebutuhan Khusus)">
+        <span>🔊</span>
+        <span id="audioBtnLabel" data-i18n="audio_off">Audio</span>
+      </button>
+
       <div class="search-trigger" id="globalSearchBtn" role="button" tabindex="0" aria-label="Pencarian cepat">
         <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
         <span class="search-label">Cari cepat...</span>
@@ -139,7 +154,7 @@
 
       <form method="POST" action="{{ route('logout') }}" style="margin:0;">
         @csrf
-        <button type="submit" class="btn btn-sm" title="Keluar / Ganti Akun">Keluar</button>
+        <button type="submit" class="btn btn-sm" title="Keluar / Ganti Akun" data-i18n="logout">Keluar</button>
       </form>
     </div>
   </header>
@@ -259,12 +274,14 @@
   <div class="toast-stack" id="toastStack" aria-live="polite"></div>
 
   <script>window.APP_SITE = @json($site);</script>
+  <script src="{{ asset('js/i18n-a11y.js') }}"></script>
   <script src="{{ asset('js/spark-expansion.js') }}"></script>
   @if ($isPrestasi)
     <script src="{{ asset('js/prestasi-game.js') }}"></script>
   @else
     <script src="{{ asset('js/humhub-superapp.js') }}"></script>
   @endif
+  <script src="{{ asset('js/admin-crud.js') }}"></script>
   <script src="{{ asset('js/spark-app.js') }}"></script>
 </body>
 </html>

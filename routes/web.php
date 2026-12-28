@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\AdminCrudController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\ExpansionApiController;
 use App\Http\Controllers\GamificationController;
@@ -15,7 +16,12 @@ use Illuminate\Support\Facades\Route;
 // Public Authentication Routes (strictly branded per standalone website)
 Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
 Route::post('/login', [AuthController::class, 'login'])->name('login.post');
+Route::post('/register', [AuthController::class, 'register'])->name('register.post');
+Route::get('/auth/google', [AuthController::class, 'redirectToGoogle'])->name('auth.google');
+Route::get('/auth/google/callback', [AuthController::class, 'handleGoogleCallback'])->name('auth.google.callback');
+Route::post('/auth/gmail-login', [AuthController::class, 'gmailLocalLogin'])->name('auth.gmail.local');
 Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
+Route::get('/lang/{locale}', [AuthController::class, 'switchLang'])->name('lang.switch');
 
 // Protected Application Routes
 Route::middleware('auth')->group(function () {
@@ -33,6 +39,14 @@ Route::middleware('auth')->group(function () {
         Route::get('/expansion', [ExpansionApiController::class, 'summary']);
         Route::post('/notifications/read-all', [SparkApiController::class, 'markAllNotificationsRead']);
         Route::post('/notifications/{notification}/read', [SparkApiController::class, 'markNotificationRead']);
+
+        // Shared Admin Users CRUD (strictly guarded by site admin RBAC)
+        Route::prefix('admin')->group(function () {
+            Route::get('/users', [AdminCrudController::class, 'listUsers']);
+            Route::post('/users', [AdminCrudController::class, 'storeUser']);
+            Route::put('/users/{id}', [AdminCrudController::class, 'updateUser']);
+            Route::delete('/users/{id}', [AdminCrudController::class, 'deleteUser']);
+        });
 
         // PRESTASI Standalone API (LMS v5 + Gamifikasi)
         Route::prefix('prestasi')->group(function () {
@@ -119,6 +133,60 @@ Route::middleware('auth')->group(function () {
             Route::post('/games/{id}/complete', function (Request $request, PrestasiGameController $c, int $id) {
                 abort_unless(AppSite::current($request) === 'prestasi', 404);
                 return $c->complete($request, $id);
+            });
+
+            // PRESTASI Admin CRUD
+            Route::put('/courses/{id}', function (Request $request, AdminCrudController $c, int $id) {
+                abort_unless(AppSite::current($request) === 'prestasi', 404);
+                return $c->updateCourse($request, $id);
+            });
+            Route::delete('/courses/{id}', function (Request $request, AdminCrudController $c, int $id) {
+                abort_unless(AppSite::current($request) === 'prestasi', 404);
+                return $c->deleteCourse($request, $id);
+            });
+            Route::post('/webinars', function (Request $request, AdminCrudController $c) {
+                abort_unless(AppSite::current($request) === 'prestasi', 404);
+                return $c->storeWebinar($request);
+            });
+            Route::put('/webinars/{id}', function (Request $request, AdminCrudController $c, int $id) {
+                abort_unless(AppSite::current($request) === 'prestasi', 404);
+                return $c->updateWebinar($request, $id);
+            });
+            Route::delete('/webinars/{id}', function (Request $request, AdminCrudController $c, int $id) {
+                abort_unless(AppSite::current($request) === 'prestasi', 404);
+                return $c->deleteWebinar($request, $id);
+            });
+            Route::post('/resources', function (Request $request, AdminCrudController $c) {
+                abort_unless(AppSite::current($request) === 'prestasi', 404);
+                return $c->storeResource($request);
+            });
+            Route::put('/resources/{id}', function (Request $request, AdminCrudController $c, int $id) {
+                abort_unless(AppSite::current($request) === 'prestasi', 404);
+                return $c->updateResource($request, $id);
+            });
+            Route::delete('/resources/{id}', function (Request $request, AdminCrudController $c, int $id) {
+                abort_unless(AppSite::current($request) === 'prestasi', 404);
+                return $c->deleteResource($request, $id);
+            });
+            Route::put('/games/{id}', function (Request $request, AdminCrudController $c, int $id) {
+                abort_unless(AppSite::current($request) === 'prestasi', 404);
+                return $c->updateGameSession($request, $id);
+            });
+            Route::delete('/games/{id}', function (Request $request, AdminCrudController $c, int $id) {
+                abort_unless(AppSite::current($request) === 'prestasi', 404);
+                return $c->deleteGameSession($request, $id);
+            });
+            Route::post('/gamification/rewards', function (Request $request, AdminCrudController $c) {
+                abort_unless(AppSite::current($request) === 'prestasi', 404);
+                return $c->storeReward($request);
+            });
+            Route::put('/gamification/rewards/{id}', function (Request $request, AdminCrudController $c, int $id) {
+                abort_unless(AppSite::current($request) === 'prestasi', 404);
+                return $c->updateReward($request, $id);
+            });
+            Route::delete('/gamification/rewards/{id}', function (Request $request, AdminCrudController $c, int $id) {
+                abort_unless(AppSite::current($request) === 'prestasi', 404);
+                return $c->deleteReward($request, $id);
             });
         });
 
@@ -221,6 +289,68 @@ Route::middleware('auth')->group(function () {
             Route::post('/vendor/order-items/{id}/status', function (Request $request, HumhubSuperAppController $c, int $id) {
                 abort_unless(AppSite::current($request) === 'humhub', 404);
                 return $c->updateSellerOrderItem($request, $id);
+            });
+
+            // HumHub Admin CRUD
+            Route::put('/sitreps/{id}', function (Request $request, AdminCrudController $c, int $id) {
+                abort_unless(AppSite::current($request) === 'humhub', 404);
+                return $c->updateSitrep($request, $id);
+            });
+            Route::delete('/sitreps/{id}', function (Request $request, AdminCrudController $c, int $id) {
+                abort_unless(AppSite::current($request) === 'humhub', 404);
+                return $c->deleteSitrep($request, $id);
+            });
+            Route::put('/marketplace/{id}', function (Request $request, AdminCrudController $c, int $id) {
+                abort_unless(AppSite::current($request) === 'humhub', 404);
+                return $c->updateMarketplace($request, $id);
+            });
+            Route::delete('/marketplace/{id}', function (Request $request, AdminCrudController $c, int $id) {
+                abort_unless(AppSite::current($request) === 'humhub', 404);
+                return $c->deleteMarketplace($request, $id);
+            });
+            Route::post('/tools', function (Request $request, AdminCrudController $c) {
+                abort_unless(AppSite::current($request) === 'humhub', 404);
+                return $c->storeTool($request);
+            });
+            Route::put('/tools/{id}', function (Request $request, AdminCrudController $c, int $id) {
+                abort_unless(AppSite::current($request) === 'humhub', 404);
+                return $c->updateTool($request, $id);
+            });
+            Route::delete('/tools/{id}', function (Request $request, AdminCrudController $c, int $id) {
+                abort_unless(AppSite::current($request) === 'humhub', 404);
+                return $c->deleteTool($request, $id);
+            });
+            Route::post('/vendors', function (Request $request, AdminCrudController $c) {
+                abort_unless(AppSite::current($request) === 'humhub', 404);
+                return $c->storeVendorAdmin($request);
+            });
+            Route::put('/vendors/{id}', function (Request $request, AdminCrudController $c, int $id) {
+                abort_unless(AppSite::current($request) === 'humhub', 404);
+                return $c->updateVendorAdmin($request, $id);
+            });
+            Route::delete('/vendors/{id}', function (Request $request, AdminCrudController $c, int $id) {
+                abort_unless(AppSite::current($request) === 'humhub', 404);
+                return $c->deleteVendorAdmin($request, $id);
+            });
+            Route::post('/vouchers', function (Request $request, AdminCrudController $c) {
+                abort_unless(AppSite::current($request) === 'humhub', 404);
+                return $c->storeVoucher($request);
+            });
+            Route::put('/vouchers/{id}', function (Request $request, AdminCrudController $c, int $id) {
+                abort_unless(AppSite::current($request) === 'humhub', 404);
+                return $c->updateVoucher($request, $id);
+            });
+            Route::delete('/vouchers/{id}', function (Request $request, AdminCrudController $c, int $id) {
+                abort_unless(AppSite::current($request) === 'humhub', 404);
+                return $c->deleteVoucher($request, $id);
+            });
+            Route::put('/feedback/{id}', function (Request $request, AdminCrudController $c, int $id) {
+                abort_unless(AppSite::current($request) === 'humhub', 404);
+                return $c->updateFeedbackStatus($request, $id);
+            });
+            Route::delete('/feedback/{id}', function (Request $request, AdminCrudController $c, int $id) {
+                abort_unless(AppSite::current($request) === 'humhub', 404);
+                return $c->deleteFeedback($request, $id);
             });
         });
     });
