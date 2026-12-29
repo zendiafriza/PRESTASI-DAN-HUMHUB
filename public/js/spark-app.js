@@ -22,7 +22,22 @@
     { feature: "Kelola peran pengguna, konfigurasi & log audit sistem", hub: IS_PRESTASI ? "PRESTASI" : "HumHub", admin: "Penuh", key_user: "Baca audit", partner: "Tidak", learner: "Tidak" }
   ];
 
-  async function api(url, method = "GET", body = null) {
+  async function refreshCsrfToken() {
+    try {
+      const r = await fetch("/csrf-token", { credentials: "same-origin", cache: "no-store" });
+      if (!r.ok) return null;
+      const d = await r.json();
+      if (d?.token) {
+        const meta = document.querySelector('meta[name="csrf-token"]');
+        if (meta) meta.setAttribute("content", d.token);
+        document.querySelectorAll('input[name="_token"]').forEach((inp) => { inp.value = d.token; });
+        return d.token;
+      }
+    } catch {}
+    return null;
+  }
+
+  async function api(url, method = "GET", body = null, retried = false) {
     const csrf = document.querySelector('meta[name="csrf-token"]')?.getAttribute("content") || "";
     const opts = {
       method,
@@ -30,7 +45,8 @@
         "Accept": "application/json",
         "X-CSRF-TOKEN": csrf
       },
-      credentials: "same-origin"
+      credentials: "same-origin",
+      cache: "no-store"
     };
     if (body !== null) {
       opts.headers["Content-Type"] = "application/json";
@@ -41,12 +57,23 @@
       window.location.href = "/login";
       throw new Error("Sesi berakhir. Mengalihkan ke halaman login...");
     }
+    if (res.status === 419 && !retried) {
+      const fresh = await refreshCsrfToken();
+      if (fresh) return api(url, method, body, true);
+      window.location.href = "/login";
+      throw new Error("Sesi halaman kedaluwarsa. Memuat ulang halaman login...");
+    }
     const json = await res.json().catch(() => ({}));
     if (!res.ok) {
       throw new Error(json.message || `HTTP ${res.status}`);
     }
     return json;
   }
+
+  window.addEventListener("pageshow", (e) => { if (e.persisted) window.location.reload(); });
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "visible") refreshCsrfToken();
+  });
 
   async function refreshBootstrap() {
     data = await api("/api/bootstrap");

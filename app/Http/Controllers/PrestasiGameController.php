@@ -226,7 +226,7 @@ class PrestasiGameController extends Controller
             'video_title' => $data['video_title'],
             'video_duration_sec' => 24,
             'video_chapters' => json_encode([
-                ['time_sec' => 0, 'emoji' => '🎬', 'title' => 'Pengantar Sesi', 'subtitle' => $data['description'] ?: $data['video_title'], 'key_point' => 'Simak poin inti sebelum bermain'],
+                ['time_sec' => 0, 'emoji' => '🎬', 'title' => 'Pengantar Sesi', 'subtitle' => ($data['description'] ?? null) ?: $data['video_title'], 'key_point' => 'Simak poin inti sebelum bermain'],
                 ['time_sec' => 12, 'emoji' => '🎯', 'title' => 'Siap Main Quizizz Game', 'subtitle' => 'Jawab cepat dan tepat untuk mengumpulkan streak bonus & XP maksimal!', 'key_point' => 'Gunakan power-up 50:50, +10 Dtk, dan 2× Poin'],
             ]),
             'time_per_question' => (int) ($data['time_per_question'] ?? 20),
@@ -234,7 +234,7 @@ class PrestasiGameController extends Controller
             'coin_reward' => 30,
             'gradient' => 'linear-gradient(135deg,#0F5FA6 0%,#7C3AED 100%)',
             'icon' => '🎮',
-            'description' => $data['description'] ?: 'Sesi Video & Kuis Game interaktif baru.',
+            'description' => ($data['description'] ?? null) ?: 'Sesi Video & Kuis Game interaktif baru.',
             'is_active' => true,
             'created_at' => now(),
             'updated_at' => now(),

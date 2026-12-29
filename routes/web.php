@@ -22,6 +22,10 @@ Route::get('/auth/google/callback', [AuthController::class, 'handleGoogleCallbac
 Route::post('/auth/gmail-login', [AuthController::class, 'gmailLocalLogin'])->name('auth.gmail.local');
 Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 Route::get('/lang/{locale}', [AuthController::class, 'switchLang'])->name('lang.switch');
+Route::get('/csrf-token', function () {
+    return response()->json(['token' => csrf_token()])
+        ->header('Cache-Control', 'no-store, no-cache, must-revalidate, max-age=0');
+})->name('csrf.refresh');
 
 // Protected Application Routes
 Route::middleware('auth')->group(function () {
@@ -31,7 +35,10 @@ Route::middleware('auth')->group(function () {
             auth()->logout();
             return redirect('/login')->withErrors(['login' => 'Akun Anda tidak memiliki akses ke situs ini.']);
         }
-        return view('app', ['site' => $site]);
+        return response()
+            ->view('app', ['site' => $site])
+            ->header('Cache-Control', 'no-store, no-cache, must-revalidate, max-age=0')
+            ->header('Pragma', 'no-cache');
     })->name('home');
 
     Route::prefix('api')->group(function () {

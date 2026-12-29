@@ -409,6 +409,25 @@
       tabReg.onclick = () => setMode("register");
       document.getElementById("goRegisterLink")?.addEventListener("click", () => setMode("register"));
       document.getElementById("goLoginLink")?.addEventListener("click", () => setMode("login"));
+
+      // Anti-419: Refresh all CSRF tokens when page is restored from bfcache or refocused
+      const refreshCsrfTokens = () => {
+        fetch("/csrf-token", { credentials: "same-origin", cache: "no-store" })
+          .then((r) => r.ok ? r.json() : null)
+          .then((d) => {
+            if (d && d.token) {
+              document.querySelectorAll('input[name="_token"]').forEach((inp) => { inp.value = d.token; });
+            }
+          })
+          .catch(() => {});
+      };
+      window.addEventListener("pageshow", (e) => {
+        if (e.persisted) window.location.reload();
+        else refreshCsrfTokens();
+      });
+      document.addEventListener("visibilitychange", () => {
+        if (document.visibilityState === "visible") refreshCsrfTokens();
+      });
     })();
   </script>
   <script src="{{ asset('js/i18n-a11y.js') }}"></script>

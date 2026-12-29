@@ -40,11 +40,11 @@ class HumhubController extends Controller
             'title' => $data['title'],
             'region_name' => $data['region'],
             'level' => $data['level'],
-            'cluster' => $data['cluster'] ?: 'Lintas Klaster',
-            'affected' => $data['affected'] ?: '— (simulasi)',
+            'cluster' => ($data['cluster'] ?? null) ?: 'Lintas Klaster',
+            'affected' => ($data['affected'] ?? null) ?: '— (simulasi)',
             'author_name' => "{$user->name} ({$user->roleLabel()})",
             'summary' => $data['summary'],
-            'actions' => $data['actions'] ?: 'Pemantauan dan kaji cepat lanjutan.',
+            'actions' => ($data['actions'] ?? null) ?: 'Pemantauan dan kaji cepat lanjutan.',
             'created_by' => $user->id,
         ]);
 
@@ -87,7 +87,7 @@ class HumhubController extends Controller
             'region_name' => $data['region'],
             'owner_name' => "{$user->name} ({$user->roleLabel()})",
             'status' => $status,
-            'notes' => $data['notes'] ?: 'Koordinasi dilakukan antar mitra di luar sistem transaksi.',
+            'notes' => ($data['notes'] ?? null) ?: 'Koordinasi dilakukan antar mitra di luar sistem transaksi.',
             'created_by' => $user->id,
         ]);
 

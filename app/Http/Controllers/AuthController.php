@@ -23,7 +23,7 @@ class AuthController extends Controller
         return filled(config('services.google.client_id')) && filled(config('services.google.client_secret'));
     }
 
-    public function showLogin(Request $request): View|RedirectResponse
+    public function showLogin(Request $request)
     {
         $site = AppSite::current($request);
         if (Auth::check()) {
@@ -35,11 +35,15 @@ class AuthController extends Controller
             $locale = 'id';
         }
 
-        return view('login', [
-            'site' => $site,
-            'locale' => $locale,
-            'googleConfigured' => $this->googleOAuthConfigured(),
-        ]);
+        return response()
+            ->view('login', [
+                'site' => $site,
+                'locale' => $locale,
+                'googleConfigured' => $this->googleOAuthConfigured(),
+            ])
+            ->header('Cache-Control', 'no-store, no-cache, must-revalidate, max-age=0')
+            ->header('Pragma', 'no-cache')
+            ->header('Expires', '0');
     }
 
     public function login(Request $request): RedirectResponse
