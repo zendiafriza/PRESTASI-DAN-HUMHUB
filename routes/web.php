@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AdminCrudController;
+use App\Http\Controllers\AiAssistantController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\ExpansionApiController;
 use App\Http\Controllers\GamificationController;
@@ -53,6 +54,15 @@ Route::middleware('auth')->group(function () {
             Route::post('/users', [AdminCrudController::class, 'storeUser']);
             Route::put('/users/{id}', [AdminCrudController::class, 'updateUser']);
             Route::delete('/users/{id}', [AdminCrudController::class, 'deleteUser']);
+        });
+
+        // AI Assistant Chatbot & Database Organizer (DB tools restricted to Admins)
+        Route::prefix('ai')->group(function () {
+            Route::get('/history', [AiAssistantController::class, 'history']);
+            Route::post('/chat', [AiAssistantController::class, 'chat']);
+            Route::delete('/history', [AiAssistantController::class, 'clearHistory']);
+            Route::get('/db-health', [AiAssistantController::class, 'dbHealth']);
+            Route::post('/db-cleanup', [AiAssistantController::class, 'dbCleanup']);
         });
 
         // PRESTASI Standalone API (LMS v5 + Gamifikasi)

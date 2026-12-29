@@ -283,5 +283,6 @@
   @endif
   <script src="{{ asset('js/admin-crud.js') }}"></script>
   <script src="{{ asset('js/spark-app.js') }}"></script>
+  <script src="{{ asset('js/ai-chatbot.js') }}"></script>
 </body>
 </html>
