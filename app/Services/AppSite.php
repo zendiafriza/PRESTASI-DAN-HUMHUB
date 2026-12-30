@@ -15,7 +15,7 @@ class AppSite
         if ($port === 8001) {
             return 'prestasi';
         }
-        $mode = env('APP_MODE');
+        $mode = config('app.site_mode') ?: env('APP_MODE');
         if (in_array($mode, ['prestasi', 'humhub'], true)) {
             return $mode;
         }
