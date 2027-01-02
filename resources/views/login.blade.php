@@ -5,9 +5,10 @@
   $siteDesc = $isPrestasi
       ? 'Masukkan akun Anda untuk mengakses kursus daring, sertifikasi LSP, jalur kapasitas mitra, Gamifikasi & Video Game Quizizz.'
       : 'Masukkan akun Anda untuk mengakses marketplace kit darurat, kurir GoSend/Lalamove, portal vendor, SitRep & 9 Unit Respons.';
-  $accent = $isPrestasi ? '#0F5FA6' : '#0D7A66';
-  $accentDark = $isPrestasi ? '#0A477E' : '#065F46';
-  $accentGlow = $isPrestasi ? 'rgba(15, 95, 166, 0.14)' : 'rgba(13, 122, 102, 0.14)';
+  $accent = '#DA291C';
+  $accentDark = '#9A3324';
+  $accentSecondary = $isPrestasi ? '#DA291C' : '#009CA6';
+  $accentGlow = 'rgba(218, 41, 28, 0.14)';
   $curLocale = $locale ?? session('locale', 'id');
 @endphp
 <!DOCTYPE html>
@@ -15,52 +16,78 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="{{ $accent }}" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='{{ urlencode($accent) }}'/><text x='16' y='22' font-size='18' text-anchor='middle' fill='white' font-family='Arial' font-weight='bold'>{{ $isPrestasi ? 'P' : 'H' }}</text></svg>" />
+  <meta name="theme-color" content="#DA291C" />
+  <link rel="icon" type="image/svg+xml" href="{{ asset('images/save-the-children-mark.svg') }}" />
   <title>Masuk — {{ $siteShort }} | Save the Children Indonesia</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,300;0,400;0,700;0,900;1,400;1,700&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="{{ asset('css/spark.css') }}" />
   <style>
     body.login-page {
+      background: var(--bg);
       background-image:
-        radial-gradient(circle at 15% 10%, {{ $accentGlow }}, transparent 42%),
-        radial-gradient(circle at 88% 85%, {{ $accentGlow }}, transparent 40%);
+        radial-gradient(circle at 15% 10%, rgba(218, 41, 28, 0.06), transparent 40%),
+        radial-gradient(circle at 90% 88%, rgba(209, 204, 189, 0.28), transparent 42%);
     }
     .login-shell {
       min-height: 100vh;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 68px 20px 36px;
+      padding: 68px 24px 36px 38px;
     }
     .login-card {
       width: 100%;
-      max-width: 470px;
+      max-width: 478px;
       background: var(--surface);
-      border: 1px solid var(--line);
-      border-top: 4px solid {{ $accent }};
-      border-radius: 20px;
+      border: 1px solid #D1CCBD;
+      border-top: 5px solid #DA291C;
+      border-radius: 16px;
       padding: 30px 28px;
       box-shadow: var(--shadow-lg);
+    }
+    .login-stc-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 16px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid #D1CCBD;
+    }
+    .login-site-tag {
+      font-family: 'Oswald', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 6px;
+      background: {{ $isPrestasi ? '#DA291C' : '#009CA6' }};
+      color: #FFFFFF;
     }
     .auth-tabs {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 6px;
-      background: var(--bg-subtle);
+      background: #F4F2EC;
       padding: 5px;
-      border-radius: 12px;
-      border: 1px solid var(--line);
+      border-radius: 10px;
+      border: 1px solid #D1CCBD;
       margin: 14px 0 18px;
     }
+    html[data-theme="dark"] .login-card,
+    html[data-theme="dark"] .login-stc-bar,
+    html[data-theme="dark"] .auth-tabs { border-color: var(--line-strong); }
+    html[data-theme="dark"] .auth-tabs { background: var(--bg-subtle); }
     .auth-tab {
       height: 38px;
       border: 0;
-      border-radius: 9px;
+      border-radius: 8px;
       background: transparent;
       color: var(--muted);
+      font-family: 'Lato', sans-serif;
       font-weight: 700;
       font-size: 13.5px;
       cursor: pointer;
@@ -69,7 +96,7 @@
     .auth-tab:hover { color: var(--ink); }
     .auth-tab.active {
       background: var(--surface);
-      color: {{ $accent }};
+      color: #DA291C;
       box-shadow: var(--shadow-xs);
     }
     .auth-switch-hint {
@@ -80,12 +107,19 @@
     }
     .auth-switch-hint button {
       border: 0; background: transparent; padding: 0; cursor: pointer;
-      color: {{ $accent }}; font-weight: 700; font-size: 12.5px;
+      color: #DA291C; font-weight: 700; font-size: 12.5px;
     }
     .auth-switch-hint button:hover { text-decoration: underline; }
-    .login-brand { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; }
-    .login-title { font-size: 24px; font-weight: 800; letter-spacing: -0.02em; }
-    .login-sub { font-size: 13.5px; color: var(--muted); margin-top: 6px; line-height: 1.55; }
+    .login-brand { display: none; }
+    .login-title {
+      font-family: 'Oswald', sans-serif;
+      font-size: 28px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.015em;
+      color: var(--ink);
+    }
+    .login-sub { font-family: 'Lato', sans-serif; font-size: 13.5px; color: var(--muted); margin-top: 6px; line-height: 1.55; }
     .pw-wrap { position: relative; display: flex; align-items: center; }
     .pw-wrap .input { width: 100%; padding-inline-end: 78px; height: 42px; }
     .pw-toggle {
@@ -96,25 +130,36 @@
     .pw-toggle:hover { color: var(--ink); background: var(--bg-subtle); }
     .login-btn {
       width: 100%; height: 44px; font-size: 14px; font-weight: 700; margin-top: 4px;
-      background: linear-gradient(135deg, {{ $accent }}, {{ $accentDark }});
-      border-color: transparent; color: #fff;
-      box-shadow: 0 6px 18px {{ $accentGlow }};
+      font-family: 'Lato', sans-serif;
+      background: #DA291C;
+      border-color: #DA291C; color: #FFFFFF;
+      box-shadow: 0 6px 18px rgba(218, 41, 28, 0.24);
     }
-    .login-btn:hover { filter: brightness(1.06); }
+    .login-btn:hover { background: #9A3324; border-color: #9A3324; }
     .login-toolbar {
       position: fixed; top: 14px; inset-inline-end: 18px; z-index: 50;
       display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
     }
     .login-pill {
       display: inline-flex; align-items: center; gap: 6px;
-      font-size: 10.5px; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase;
+      font-family: 'Lato', sans-serif;
+      font-size: 11px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase;
       padding: 3px 9px; border-radius: 99px;
-      background: {{ $accentGlow }}; color: {{ $accent }};
+      background: rgba(218, 41, 28, 0.09); color: #DA291C;
       margin-bottom: 10px;
     }
     .input:focus {
-      border-color: {{ $accent }};
-      box-shadow: 0 0 0 3px {{ $accentGlow }};
+      border-color: #DA291C;
+      box-shadow: 0 0 0 3px rgba(218, 41, 28, 0.16);
+    }
+    .login-footer-brand {
+      margin-top: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-size: 11.5px;
+      color: var(--muted);
     }
   </style>
 </head>
@@ -138,38 +183,9 @@
 
   <main class="login-shell" id="loginMain" tabindex="-1">
     <section class="login-card">
-      <div class="login-brand">
-        @if ($isPrestasi)
-          <svg viewBox="0 0 36 36" width="40" height="40" fill="none" aria-hidden="true">
-            <defs>
-              <linearGradient id="lbg" x1="0" y1="0" x2="36" y2="36">
-                <stop offset="0%" stop-color="#1E88E5"/>
-                <stop offset="100%" stop-color="#0A477E"/>
-              </linearGradient>
-            </defs>
-            <rect width="36" height="36" rx="10" fill="url(#lbg)"/>
-            <path d="M18 8 6.5 13.8 18 19.6l11.5-5.8L18 8z" fill="#fff"/>
-            <path d="M10.5 16.5V22c0 1.8 3.4 3.6 7.5 3.6s7.5-1.8 7.5-3.6v-5.5L18 20.2l-7.5-3.7z" fill="rgba(255,255,255,0.88)"/>
-            <circle cx="27.5" cy="10" r="2.5" fill="#FFD166"/>
-          </svg>
-        @else
-          <svg viewBox="0 0 36 36" width="40" height="40" fill="none" aria-hidden="true">
-            <defs>
-              <linearGradient id="lbg" x1="0" y1="0" x2="36" y2="36">
-                <stop offset="0%" stop-color="#14B8A6"/>
-                <stop offset="100%" stop-color="#065F46"/>
-              </linearGradient>
-            </defs>
-            <rect width="36" height="36" rx="10" fill="url(#lbg)"/>
-            <circle cx="18" cy="18" r="9.5" stroke="#fff" stroke-width="2.1"/>
-            <path d="M18 8.5a12 12 0 0 1 0 19M18 8.5a12 12 0 0 0 0 19M9 18h18" stroke="#fff" stroke-width="1.8"/>
-            <circle cx="27.5" cy="9.5" r="2.4" fill="#F87171"/>
-          </svg>
-        @endif
-        <div>
-          <strong style="font-size:20px;font-weight:800;letter-spacing:0.02em;color:var(--ink);">{{ $siteShort }}</strong>
-          <div style="font-size:11.5px;color:var(--muted);font-weight:600;">Save the Children Indonesia</div>
-        </div>
+      <div class="login-stc-bar">
+        @include('partials.stc-logo', ['size' => 36, 'withText' => true])
+        <span class="login-site-tag">{{ $siteShort }}</span>
       </div>
 
       @php
@@ -317,6 +333,9 @@
         <div data-i18n="privacy_note">
           <strong>Keamanan &amp; Privasi:</strong> Akses dibatasi sesuai peran akun (RBAC) dan dilindungi standar <strong>UU PDP No. 27/2022</strong>.
         </div>
+      </div>
+      <div class="login-footer-brand">
+        <span>© Save the Children Indonesia</span>
       </div>
     </section>
   </main>

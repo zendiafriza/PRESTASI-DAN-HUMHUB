@@ -972,7 +972,7 @@
           <div class="kpi-value">${certs.length}</div>
           <div class="kpi-sub">Tersedia unduh/cetak</div>
         </div>
-        <div class="kpi-card" style="--kpi-accent:#6D28D9;">
+        <div class="kpi-card" style="--kpi-accent:#9A3324;">
           <div class="kpi-top"><span>Jalur Kapasitas</span><span class="kpi-icon" style="background:var(--purple-soft);color:var(--purple);">${icon("route", 17)}</span></div>
           <div class="kpi-value">${data.prestasi.pathways.length}</div>
           <div class="kpi-sub">Rata-rata progres 53%</div>

@@ -2543,3 +2543,368 @@ html[dir="rtl"] .ai-msg-assistant .ai-bubble { border-bottom-left-radius: 13px; 
   html[dir="rtl"] .ai-chat-wrap { right: auto; left: 12px; }
   .ai-chat-panel { width: calc(100vw - 24px); height: 70vh; max-height: calc(100vh - 140px); }
 }
+
+
+/* ==========================================================================
+   SAVE THE CHILDREN — Official Brand Guideline Override
+   Primary Palette: Red #DA291C | White #FFFFFF | Black #222221
+   Adult Secondary: Biscuit #D1CCBD | Plum #9A3324 | Orange #FC4C02 |
+                    Mustard #F2A900 | Teal #009CA6
+   (Child-only purple/green/pink intentionally excluded from adult UI chrome)
+   Fonts: Oswald (Headlines) & Lato (Subheadline / Bodycopy)
+   ========================================================================== */
+:root {
+  --stc-red: #DA291C;
+  --stc-white: #FFFFFF;
+  --stc-black: #222221;
+  --stc-biscuit: #D1CCBD;
+  --stc-plum: #9A3324;
+  --stc-orange: #FC4C02;
+  --stc-mustard: #F2A900;
+  --stc-teal: #009CA6;
+
+  --brand: #DA291C;
+  --brand-dark: #9A3324;
+  --brand-soft: rgba(218, 41, 28, 0.10);
+
+  /* Adult palette mapping across both sites */
+  --prestasi: #DA291C;
+  --prestasi-dark: #9A3324;
+  --prestasi-soft: rgba(218, 41, 28, 0.09);
+
+  --humhub: #009CA6;
+  --humhub-dark: #00757D;
+  --humhub-soft: rgba(0, 156, 166, 0.10);
+
+  --ink: #222221;
+  --ink-2: #3F3E3C;
+  --muted: #66635C;
+  --line: #E3DFD4;
+  --line-strong: #D1CCBD;
+  --surface: #FFFFFF;
+  --surface-2: #FAF9F6;
+  --surface-glass: rgba(255, 255, 255, 0.94);
+  --bg: #F6F4EF;
+  --bg-subtle: #ECE9E0;
+
+  --success: #00757D;
+  --success-soft: rgba(0, 156, 166, 0.11);
+  --warning: #B37B00;
+  --warning-soft: rgba(242, 169, 0, 0.14);
+  --danger: #DA291C;
+  --danger-soft: rgba(218, 41, 28, 0.10);
+  --info: #00757D;
+  --info-soft: rgba(0, 156, 166, 0.10);
+  --purple: #9A3324;
+  --purple-soft: rgba(154, 51, 36, 0.10);
+
+  --font: "Lato", "Helvetica Neue", Arial, sans-serif;
+  --font-display: "Oswald", "Arial Narrow", "Lato", sans-serif;
+}
+
+html[data-theme="dark"] {
+  --ink: #FFFFFF;
+  --ink-2: #E6E2D8;
+  --muted: #B6B1A4;
+  --line: #363532;
+  --line-strong: #4B4944;
+  --surface: #222221;
+  --surface-2: #2B2A28;
+  --surface-glass: rgba(34, 34, 33, 0.94);
+  --bg: #171716;
+  --bg-subtle: #2F2E2B;
+
+  --prestasi: #FF6B5E;
+  --prestasi-soft: rgba(218, 41, 28, 0.22);
+  --humhub: #2CC4CE;
+  --humhub-soft: rgba(0, 156, 166, 0.22);
+  --success: #2CC4CE;
+  --success-soft: rgba(0, 156, 166, 0.20);
+  --warning: #F2A900;
+  --warning-soft: rgba(242, 169, 0, 0.20);
+  --danger: #FF6B5E;
+  --danger-soft: rgba(218, 41, 28, 0.22);
+  --info: #2CC4CE;
+  --info-soft: rgba(0, 156, 166, 0.20);
+  --purple: #FC8251;
+  --purple-soft: rgba(252, 76, 2, 0.18);
+}
+
+/* Signature Save the Children Left Red Vertical Stripe (matches Guideline p.2–4) */
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 6px;
+  background: #DA291C;
+  z-index: 250;
+  pointer-events: none;
+}
+html[dir="rtl"] body::before { left: auto; right: 0; }
+
+/* Body & Canvas */
+html, body {
+  font-family: var(--font) !important;
+  background-color: var(--bg);
+}
+body.site-prestasi,
+body.site-humhub {
+  background-image:
+    radial-gradient(circle at 12% 0%, rgba(218, 41, 28, 0.045), transparent 36%),
+    radial-gradient(circle at 92% 10%, rgba(209, 204, 189, 0.20), transparent 40%);
+}
+html[data-theme="dark"] body.site-prestasi,
+html[data-theme="dark"] body.site-humhub {
+  background-image:
+    radial-gradient(circle at 10% 0%, rgba(218, 41, 28, 0.12), transparent 38%),
+    radial-gradient(circle at 90% 8%, rgba(0, 156, 166, 0.09), transparent 40%);
+}
+
+/* Typography Hierarchy: Oswald Headlines + Lato Body */
+h1, h2, h3,
+.hero h1,
+.gami-hero h1,
+.sa-hero h1,
+.qz-hero h1,
+.qz-vid-content h3,
+.modal-header h3,
+.card-title,
+.kpi-value,
+.hero-stat strong,
+.brand-title {
+  font-family: var(--font-display) !important;
+  letter-spacing: 0.015em;
+}
+.hero h1, .gami-hero h1, .sa-hero h1, .qz-hero h1 {
+  text-transform: uppercase;
+  font-weight: 600 !important;
+  letter-spacing: 0.02em;
+}
+.brand-title {
+  font-size: 19px !important;
+  font-weight: 600 !important;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+/* Top Accent Ribbon & Header */
+.accent-bar,
+.site-accent-prestasi,
+.site-accent-humhub,
+.role-accent-admin,
+.role-accent-prestasi_admin,
+.role-accent-humhub_admin,
+.role-accent-key_user,
+.role-accent-partner,
+.role-accent-learner,
+.role-accent-public {
+  background: #DA291C !important;
+  height: 4px !important;
+}
+.topbar {
+  top: 4px;
+  padding-inline-start: 22px;
+  border-bottom: 1px solid var(--line-strong);
+}
+.sidebar {
+  top: calc(var(--topbar-h) + 4px);
+  left: 6px;
+  border-right: 1px solid var(--line-strong);
+}
+html[dir="rtl"] .sidebar { left: auto; right: 6px; border-right: 0; border-left: 1px solid var(--line-strong); }
+.main-content { margin-left: calc(var(--sidebar-w) + 6px); }
+html[dir="rtl"] .main-content { margin-left: 0; margin-right: calc(var(--sidebar-w) + 6px); }
+@media (max-width: 960px) {
+  .main-content { margin-left: 6px; }
+  html[dir="rtl"] .main-content { margin-left: 0; margin-right: 6px; }
+}
+
+.stc-wordmark { color: #222221; }
+html[data-theme="dark"] .stc-wordmark { color: #FFFFFF; }
+.stc-logo-lockup.is-on-dark .stc-wordmark { color: #FFFFFF !important; }
+
+/* Brand Badges */
+.site-ver-prestasi { background: #DA291C !important; color: #FFFFFF !important; font-family: var(--font); }
+.site-ver-humhub { background: #009CA6 !important; color: #FFFFFF !important; font-family: var(--font); }
+
+/* Buttons & Primary Controls */
+.btn-primary {
+  background: #DA291C !important;
+  border-color: #DA291C !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 4px 12px rgba(218, 41, 28, 0.22) !important;
+}
+.btn-primary:hover:not(:disabled) {
+  background: #9A3324 !important;
+  border-color: #9A3324 !important;
+  box-shadow: 0 6px 16px rgba(154, 51, 36, 0.30) !important;
+}
+.input:focus, .select:focus, .textarea:focus,
+body.site-prestasi .input:focus, body.site-prestasi .select:focus, body.site-prestasi .textarea:focus {
+  border-color: #DA291C !important;
+  box-shadow: 0 0 0 3px rgba(218, 41, 28, 0.14) !important;
+}
+body.site-humhub .input:focus, body.site-humhub .select:focus, body.site-humhub .textarea:focus {
+  border-color: #009CA6 !important;
+  box-shadow: 0 0 0 3px rgba(0, 156, 166, 0.16) !important;
+}
+
+/* Links, Quick Tabs, Active Nav — Strictly Adult Palette */
+body.site-prestasi .link-btn,
+body.site-prestasi .quick-tab.active,
+body.site-prestasi .mb-item.active { color: #DA291C !important; }
+body.site-humhub .link-btn,
+body.site-humhub .quick-tab.active,
+body.site-humhub .mb-item.active { color: #009CA6 !important; }
+body.site-prestasi .scroll-top-btn:hover { background: #DA291C !important; border-color: #DA291C !important; }
+body.site-humhub .scroll-top-btn:hover { background: #009CA6 !important; border-color: #009CA6 !important; }
+
+/* Role Chips — Adult Secondary Palette Only (No child purple/pink/bright-green) */
+.role-chip-admin { background: #222221 !important; color: #FFFFFF !important; }
+.role-chip-prestasi_admin { background: #DA291C !important; color: #FFFFFF !important; }
+.role-chip-humhub_admin { background: #009CA6 !important; color: #FFFFFF !important; }
+.role-chip-key_user { background: #9A3324 !important; color: #FFFFFF !important; }
+.role-chip-partner { background: #FC4C02 !important; color: #FFFFFF !important; }
+.role-chip-learner { background: #DA291C !important; color: #FFFFFF !important; }
+.role-chip-public { background: #009CA6 !important; color: #FFFFFF !important; }
+
+.role-banner-admin { border-left: 5px solid #222221 !important; }
+.role-banner-prestasi_admin { border-left: 5px solid #DA291C !important; }
+.role-banner-humhub_admin { border-left: 5px solid #009CA6 !important; }
+.role-banner-key_user { border-left: 5px solid #9A3324 !important; }
+.role-banner-partner { border-left: 5px solid #FC4C02 !important; background: linear-gradient(90deg, rgba(252,76,2,0.06), var(--surface)) !important; }
+.role-banner-learner { border-left: 5px solid #DA291C !important; background: linear-gradient(90deg, rgba(218,41,28,0.05), var(--surface)) !important; }
+.role-banner-public { border-left: 5px solid #009CA6 !important; background: linear-gradient(90deg, rgba(0,156,166,0.06), var(--surface)) !important; }
+
+.role-welcome-strip.admin { border-left-color: #222221 !important; }
+.role-welcome-strip.partner { border-left-color: #FC4C02 !important; }
+.role-welcome-strip.learner { border-left-color: #DA291C !important; }
+.role-welcome-strip.public { border-left-color: #009CA6 !important; }
+.role-welcome-strip.key_user { border-left-color: #9A3324 !important; }
+
+/* Role Avatars & Active Sidebar Items */
+body.role-admin .avatar, .avatar-prestasi { background: linear-gradient(135deg, #222221, #DA291C) !important; color: #FFFFFF !important; }
+.avatar-humhub { background: linear-gradient(135deg, #222221, #009CA6) !important; color: #FFFFFF !important; }
+body.role-partner .avatar { background: linear-gradient(135deg, #9A3324, #FC4C02) !important; }
+body.role-learner .avatar { background: linear-gradient(135deg, #9A3324, #DA291C) !important; }
+body.role-public .avatar { background: linear-gradient(135deg, #00757D, #009CA6) !important; }
+body.role-key_user .avatar { background: linear-gradient(135deg, #222221, #9A3324) !important; }
+
+body.role-admin .nav-item.active,
+body.role-learner .nav-item.active { background: rgba(218, 41, 28, 0.10) !important; color: #DA291C !important; }
+body.role-partner .nav-item.active { background: rgba(252, 76, 2, 0.11) !important; color: #C23B00 !important; }
+body.role-public .nav-item.active { background: rgba(0, 156, 166, 0.11) !important; color: #00757D !important; }
+html[data-theme="dark"] body.role-admin .nav-item.active,
+html[data-theme="dark"] body.role-learner .nav-item.active { color: #FF8A80 !important; }
+html[data-theme="dark"] body.role-partner .nav-item.active { color: #FF9E70 !important; }
+html[data-theme="dark"] body.role-public .nav-item.active { color: #4FD8E1 !important; }
+
+/* Hero Banners — Red #DA291C, Plum #9A3324, Black #222221, Teal #009CA6, Orange #FC4C02 */
+.hero,
+.hero.prestasi,
+body.role-admin .hero.prestasi,
+body.role-learner .hero.prestasi,
+body.role-key_user .hero.prestasi {
+  background: linear-gradient(125deg, #222221 0%, #9A3324 52%, #DA291C 100%) !important;
+  box-shadow: 0 16px 36px rgba(154, 51, 36, 0.22) !important;
+}
+.hero.humhub,
+.sa-hero,
+body.role-admin .hero.humhub,
+body.role-key_user .hero.humhub {
+  background: linear-gradient(125deg, #222221 0%, #00666D 54%, #009CA6 100%) !important;
+  box-shadow: 0 16px 36px rgba(0, 156, 166, 0.20) !important;
+}
+body.role-partner .hero.prestasi,
+body.role-partner .hero.humhub,
+body.role-partner .sa-hero {
+  background: linear-gradient(125deg, #222221 0%, #9A3324 50%, #FC4C02 100%) !important;
+}
+body.role-public .hero.prestasi,
+body.role-public .hero.humhub,
+body.role-public .sa-hero {
+  background: linear-gradient(125deg, #222221 0%, #00757D 52%, #009CA6 100%) !important;
+}
+body.role-learner .hero.humhub,
+body.role-learner .sa-hero {
+  background: linear-gradient(125deg, #222221 0%, #9A3324 54%, #DA291C 100%) !important;
+}
+.hero::after {
+  background: radial-gradient(circle, rgba(242, 169, 0, 0.24), transparent 70%) !important;
+}
+.hero .btn-hero-primary { color: #222221 !important; }
+.sa-voucher-chip strong { color: #00757D !important; }
+.sa-route-arrow { color: #FC4C02 !important; }
+.cart-badge.has-items { background: #DA291C !important; }
+
+/* Gamification & Quizizz Game — Official STC Adult Palette */
+.header-gami-pill {
+  border-color: rgba(218, 41, 28, 0.28) !important;
+  background: linear-gradient(135deg, rgba(218, 41, 28, 0.08), rgba(242, 169, 0, 0.14)) !important;
+}
+.gami-lvl-badge { background: linear-gradient(135deg, #9A3324, #DA291C) !important; }
+.gami-hero {
+  background: linear-gradient(125deg, #222221 0%, #9A3324 50%, #F2A900 100%) !important;
+  box-shadow: 0 16px 36px rgba(154, 51, 36, 0.24) !important;
+}
+.gami-xp-fill { background: linear-gradient(90deg, #F2A900, #FC4C02) !important; }
+.qz-hero {
+  background: linear-gradient(125deg, #222221 0%, #9A3324 46%, #DA291C 100%) !important;
+  box-shadow: 0 16px 36px rgba(218, 41, 28, 0.24) !important;
+}
+.qz-btn-play {
+  background: linear-gradient(135deg, #DA291C, #FC4C02) !important;
+  box-shadow: 0 6px 16px rgba(218, 41, 28, 0.28) !important;
+}
+.qz-step.active { background: linear-gradient(135deg, #DA291C, #FC4C02) !important; }
+.qz-vid-bar-fill { background: linear-gradient(90deg, #DA291C, #F2A900) !important; }
+
+/* Audio & Accessibility Controls — STC Black / Red / Teal */
+.audio-toggle-btn:hover { border-color: #DA291C !important; }
+.audio-toggle-btn.active {
+  background: linear-gradient(135deg, #DA291C, #9A3324) !important;
+  box-shadow: 0 4px 12px rgba(218, 41, 28, 0.30) !important;
+}
+.a11y-fab {
+  background: linear-gradient(135deg, #222221, #DA291C) !important;
+  left: 26px;
+}
+.a11y-widget-wrap { left: 26px; }
+html[dir="rtl"] .a11y-widget-wrap { left: auto; right: 26px; }
+.a11y-slider input[type=range] { accent-color: #DA291C !important; }
+.a11y-font-btns .btn.active { background: #DA291C !important; border-color: #DA291C !important; }
+:focus-visible { outline: 3px solid #DA291C !important; outline-offset: 2px; }
+
+/* AI Chatbot Widget — Save the Children Red (PRESTASI) & Teal (HumHub) */
+.ai-chat-wrap {
+  --ai-accent: #DA291C !important;
+  --ai-accent-dark: #9A3324 !important;
+}
+.ai-chat-wrap.ai-site-humhub {
+  --ai-accent: #009CA6 !important;
+  --ai-accent-dark: #00666D !important;
+}
+.ai-db-count.is-ok { background: rgba(0, 156, 166, 0.14); color: #00666D; }
+.ai-db-count.is-warn { background: rgba(242, 169, 0, 0.22); color: #8A5A00; }
+.ai-db-count.is-info { background: rgba(209, 204, 189, 0.45); color: #222221; }
+.ai-db-ok-tag { color: #00757D; }
+.ai-mic-btn.recording { background: rgba(218, 41, 28, 0.14); border-color: #DA291C; }
+
+/* Warm Biscuit Border Polish for Cards & Footer */
+.card { border-color: var(--line); }
+.app-footer {
+  border-top: 2px solid #DA291C;
+  padding-top: 14px;
+}
+.google-btn:hover { border-color: #DA291C !important; }
+html.a11y-dyslexia body {
+  font-family: "Verdana", "Arial", "Lato", sans-serif !important;
+}
+
+@media (max-width: 960px) {
+  body::before { width: 4px; }
+  .a11y-widget-wrap { left: 14px; }
+  html[dir="rtl"] .a11y-widget-wrap { right: 14px; }
+}

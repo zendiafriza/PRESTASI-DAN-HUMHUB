@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 72" role="img" aria-label="Save the Children">
+  <title>Save the Children</title>
+  <!-- Emblem (Red #DA291C on transparent) -->
+  <g transform="translate(4,4) scale(0.64)">
+    <path d="M50 96 C24.6 96 4 75.4 4 50 C4 35.8 10.4 23.1 20.5 14.7 L23.5 19.1 C14.9 26.5 9.5 37.6 9.5 50 C9.5 72.4 27.6 90.5 50 90.5 C72.4 90.5 90.5 72.4 90.5 50 C90.5 37.6 85.1 26.5 76.5 19.1 L79.5 14.7 C89.6 23.1 96 35.8 96 50 C96 75.4 75.4 96 50 96 Z" fill="#DA291C"/>
+    <path d="M13 24 C20 20 26 22 33 27 C39 31.5 44 33.5 50 33.5 C56 33.5 61 31.5 67 27 C74 22 80 20 87 24 C81 30 73 35 67 42 C63 46.8 62.5 53 64 60 C65.5 67.5 68 75 72 82.5 C65.8 87.2 58.2 90 50 90 C41.8 90 34.2 87.2 28 82.5 C32 75 34.5 67.5 36 60 C37.5 53 37 46.8 33 42 C27 35 19 30 13 24 Z" fill="#DA291C"/>
+    <circle cx="50" cy="18.5" r="11.5" fill="#DA291C"/>
+    <!-- White inner collar separating head from raised arms curve -->
+    <path d="M35.5 23.5 C39.5 29.8 44.3 32.5 50 32.5 C55.7 32.5 60.5 29.8 64.5 23.5 C61.2 26.2 56.2 29.5 50 29.5 C43.8 29.5 38.8 26.2 35.5 23.5 Z" fill="#FFFFFF"/>
+  </g>
+  <!-- Wordmark (Black #222221) -->
+  <text x="80" y="45" fill="#222221" font-family="Lato, 'Helvetica Neue', Arial, sans-serif" font-size="31" font-weight="900" letter-spacing="-0.4">Save the Children</text>
+</svg>

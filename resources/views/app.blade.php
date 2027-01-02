@@ -22,20 +22,20 @@
       default => $isPrestasi ? 'Learning Management System • SCIDN' : 'Humanitarian Hub • SCIDN',
   };
   $siteBadge = $isPrestasi ? 'LMS v5 + GAMIFIKASI' : 'SUPER-APP • LOGISTIK & MARKET';
-  $themeColor = $isPrestasi ? '#0F5FA6' : '#0D7A66';
+  $themeColor = '#DA291C';
 @endphp
 <!DOCTYPE html>
 <html lang="{{ $curLocale }}" dir="{{ $curLocale === 'ar' ? 'rtl' : 'ltr' }}" data-theme="light" data-site="{{ $site }}" data-role="{{ $userRole }}">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="{{ $themeColor }}" />
+  <meta name="theme-color" content="#DA291C" />
   <meta name="csrf-token" content="{{ csrf_token() }}" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='{{ urlencode($themeColor) }}'/><text x='16' y='22' font-size='18' text-anchor='middle' fill='white' font-family='Arial' font-weight='bold'>{{ $isPrestasi ? 'P' : 'H' }}</text></svg>" />
+  <link rel="icon" type="image/svg+xml" href="{{ asset('images/save-the-children-mark.svg') }}" />
   <title>{{ $siteTitle }} | Save the Children Indonesia</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,300;0,400;0,700;0,900;1,400;1,700&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="{{ asset('css/spark.css') }}" />
 </head>
 <body class="site-{{ $site }} role-{{ $userRole }}">
@@ -48,39 +48,13 @@
       <button class="icon-btn mobile-menu-btn" id="mobileMenuBtn" aria-label="Buka menu navigasi" title="Menu">
         <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
       </button>
-      <a href="#dashboard" class="brand" id="brandLink" aria-label="{{ $siteShort }} Beranda">
+      <a href="#dashboard" class="brand" id="brandLink" aria-label="{{ $siteShort }} — Save the Children Indonesia">
         <span class="brand-mark" aria-hidden="true">
-          @if ($isPrestasi)
-            <svg viewBox="0 0 32 32" width="32" height="32" fill="none">
-              <defs>
-                <linearGradient id="siteGrad" x1="0" y1="0" x2="32" y2="32">
-                  <stop offset="0%" stop-color="#1E88E5"/>
-                  <stop offset="100%" stop-color="#0A477E"/>
-                </linearGradient>
-              </defs>
-              <rect width="32" height="32" rx="9" fill="url(#siteGrad)"/>
-              <path d="M16 7 6 12l10 5 10-5-10-5z" fill="#fff"/>
-              <path d="M9.5 14.2V19c0 1.6 2.9 3.2 6.5 3.2s6.5-1.6 6.5-3.2v-4.8L16 17.5l-6.5-3.3z" fill="rgba(255,255,255,0.88)"/>
-              <circle cx="24.5" cy="9" r="2.2" fill="#FFD166"/>
-            </svg>
-          @else
-            <svg viewBox="0 0 32 32" width="32" height="32" fill="none">
-              <defs>
-                <linearGradient id="siteGrad" x1="0" y1="0" x2="32" y2="32">
-                  <stop offset="0%" stop-color="#14B8A6"/>
-                  <stop offset="100%" stop-color="#065F46"/>
-                </linearGradient>
-              </defs>
-              <rect width="32" height="32" rx="9" fill="url(#siteGrad)"/>
-              <circle cx="16" cy="16" r="8.5" stroke="#fff" stroke-width="1.9"/>
-              <path d="M16 7.5a11 11 0 0 1 0 17M16 7.5a11 11 0 0 0 0 17M8 16h16" stroke="#fff" stroke-width="1.6"/>
-              <circle cx="24.5" cy="8.5" r="2.2" fill="#F87171"/>
-            </svg>
-          @endif
+          @include('partials.stc-logo', ['size' => 34, 'withText' => false])
         </span>
         <span class="brand-text">
           <span class="brand-title">{{ $siteShort }} <span class="brand-ver site-ver-{{ $site }}">{{ $siteBadge }}</span></span>
-          <span class="brand-sub">{{ $siteSub }}</span>
+          <span class="brand-sub">Save the Children • {{ $siteSub }}</span>
         </span>
       </a>
     </div>
@@ -187,10 +161,12 @@
       </div>
 
       <footer class="app-footer">
-        <div>
-          <strong>{{ $siteShort }}</strong> • Save the Children Indonesia
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+          @include('partials.stc-logo', ['size' => 24, 'withText' => true])
           <span class="footer-sep">•</span>
-          Laravel + MySQL (<code>spark_db</code>) • Standar UU PDP No. 27/2022
+          <span><strong>{{ $siteShort }}</strong> Indonesia</span>
+          <span class="footer-sep">•</span>
+          <span>Standar UU PDP No. 27/2022</span>
         </div>
         <div class="flex-wrap">
           @if ($isPrivileged)

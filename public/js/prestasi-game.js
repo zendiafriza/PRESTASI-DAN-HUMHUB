@@ -64,7 +64,7 @@
   }
 
   function spawnConfetti() {
-    const colors = ["#F59E0B", "#10B981", "#3B82F6", "#EC4899", "#8B5CF6", "#FDE047"];
+    const colors = ["#DA291C", "#009CA6", "#F2A900", "#FC4C02", "#9A3324", "#D1CCBD"];
     const layer = document.createElement("div");
     layer.className = "qz-confetti-layer";
     for (let i = 0; i < 42; i++) {
